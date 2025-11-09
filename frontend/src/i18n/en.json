@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "HydroDefensio",
+    "title": "Smart Water-Borne Disease Early Alert System"
+  },
+  "nav": {
+    "home": "Home",
+    "symptomChecker": "Symptom Checker",
+    "alerts": "Alerts",
+    "analytics": "Analytics",
+    "admin": "Admin",
+    "login": "Login",
+    "signup": "Sign Up",
+    "logout": "Logout"
+  },
+  "home": {
+    "title": "Water-Borne Disease Alert System",
+    "subtitle": "Protecting North-Eastern India",
+    "legend": {
+      "red": "High Risk",
+      "yellow": "Moderate Risk",
+      "green": "Low Risk"
+    }
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "login": "Login",
+    "signup": "Sign Up",
+    "forgotPassword": "Forgot Password?",
+    "resetPassword": "Reset Password"
+  },
+  "symptomChecker": {
+    "title": "Symptom Checker",
+    "symptoms": "Symptoms",
+    "fever": "Fever",
+    "diarrhea": "Diarrhea",
+    "jaundice": "Jaundice",
+    "vomiting": "Vomiting",
+    "stomachPain": "Stomach Pain",
+    "environmental": "Environmental Factors",
+    "pH": "pH Level",
+    "turbidity": "Turbidity",
+    "bacteriaIndex": "Bacteria Index",
+    "rainfall": "Rainfall (mm)",
+    "temperature": "Temperature (°C)",
+    "location": "Location",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "submit": "Submit Report",
+    "riskScore": "Risk Score",
+    "riskLevel": "Risk Level",
+    "advice": "Advice"
+  },
+  "alerts": {
+    "title": "Live Alerts",
+    "noAlerts": "No alerts at this time"
+  },
+  "errors": {
+    "networkError": "Network error. Please check your connection.",
+    "offline": "You are offline. Report will be synced when connection is restored."
+  }
+}
+

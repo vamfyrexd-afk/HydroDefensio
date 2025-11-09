@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: hydrodefensio-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./hydro.sqlite3
+      - JWT_SECRET=${JWT_SECRET:-change_me}
+      - JWT_ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=90
+      - BACKEND_CORS_ORIGINS=http://localhost:5173,http://localhost:80
+      - SEED_ADMIN_EMAIL=${SEED_ADMIN_EMAIL:-admin@hydrodefensio.local}
+      - SEED_ADMIN_PASSWORD=${SEED_ADMIN_PASSWORD:-admin123}
+    volumes:
+      - ../backend:/app
+      - backend-data:/app/data
+    networks:
+      - hydrodefensio-network
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+    container_name: hydrodefensio-frontend
+    depends_on:
+      - backend
+    networks:
+      - hydrodefensio-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: hydrodefensio-nginx
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ../frontend/dist:/usr/share/nginx/html
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - hydrodefensio-network
+
+networks:
+  hydrodefensio-network:
+    driver: bridge
+
+volumes:
+  backend-data:
+
